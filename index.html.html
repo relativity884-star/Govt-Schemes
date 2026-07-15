@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&display=swap');
+
+        :root {
+            --pen-blue: #0b227b;
+            --pen-red: #d31818;
+            --highlighter: rgba(255, 235, 59, 0.7);
+            --paper-bg: #faf9f5;
+        }
+
+        body {
+            background-color: #3b3b3b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 30px 0;
+            margin: 0;
+            font-family: 'Patrick Hand', cursive;
+            color: var(--pen-blue);
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: var(--paper-bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(150,150,150,0.06) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(150,150,150,0.06) 1px, transparent 1px);
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.4);
+            position: relative;
+            box-sizing: border-box;
+            padding: 20mm 15mm 20mm 35mm;
+            font-size: 19px;
+            line-height: 1.45;
+            page-break-after: always;
+            break-after: page;
+            overflow: visible;
+        }
+
+        .spiral-container {
+            position: absolute;
+            left: 5mm;
+            top: 0;
+            bottom: 0;
+            width: 20mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 10mm 0;
+            z-index: 10;
+        }
+
+        .hole {
+            width: 12px;
+            height: 12px;
+            background: #222;
+            border-radius: 50%;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.9);
+            position: relative;
+        }
+
+        .ring {
+            position: absolute;
+            width: 22px;
+            height: 7px;
+            background: linear-gradient(to bottom, #d1d1d1, #ffffff, #999999);
+            border-radius: 4px;
+            left: -10px;
+            top: 2px;
+            box-shadow: 2px 2px 3px rgba(0,0,0,0.6);
+            transform: rotate(-12deg);
+        }
+
+        h1, h2, h3, .red-heading {
+            font-family: 'Caveat', cursive;
+            color: var(--pen-red);
+            margin: 15px 0 10px 0;
+            line-height: 1.2;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 25px;
+            transform: rotate(-1deg);
+        }
+
+        .title-underline {
+            display: block;
+            height: 3px;
+            background: var(--pen-red);
+            width: 80%;
+            margin: -5px auto 0 auto;
+            border-radius: 50%;
+            transform: rotate(1deg);
+        }
+
+        h2 { font-size: 1.9em; text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--pen-red); }
+        h3 { font-size: 1.5em; }
+
+        p, ul, ol { margin-bottom: 12px; margin-top: 0; }
+        
+        ul { list-style-type: none; padding-left: 20px; }
+        ul.standard li::before { content: "•"; color: var(--pen-red); font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+        ul.check li::before { content: "✔"; color: var(--pen-red); font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+        ul.cross li::before { content: "❌"; color: var(--pen-red); font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+
+        .highlight {
+            background: linear-gradient(104deg, rgba(255,235,59,0) 0.9%, rgba(255,235,59,0.8) 2.4%, rgba(255,235,59,0.5) 5.8%, rgba(255,235,59,0.7) 93%, rgba(255,235,59,0) 96%);
+            padding: 0 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .avoid-break {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        /* Hand-drawn Box Styles */
+        .box {
+            border: 2px solid var(--pen-blue);
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            padding: 15px;
+            margin: 20px 0;
+            position: relative;
+            background: rgba(255,255,255,0.4);
+        }
+        
+        .box.red-box {
+            border-color: var(--pen-red);
+        }
+
+        .callout-label {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--paper-bg);
+            color: var(--pen-red);
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+            padding: 0 10px;
+            border: 1.5px solid var(--pen-red);
+            border-radius: 15px;
+            transform: rotate(3deg);
+            box-shadow: 2px 2px 0px rgba(211, 24, 24, 0.2);
+        }
+
+        /* Hand-drawn Tables */
+        table {
+            width: 95%;
+            margin: 15px auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 18px;
+        }
+        th, td {
+            border: 1.5px solid var(--pen-blue);
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            color: var(--pen-red);
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+            border-bottom: 2.5px solid var(--pen-blue);
+        }
+        /* Soften table corners for drawn look */
+        table tr:first-child th:first-child { border-top-left-radius: 10px; }
+        table tr:first-child th:last-child { border-top-right-radius: 10px; }
+        table tr:last-child td:first-child { border-bottom-left-radius: 10px; }
+        table tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+
+        .doodle-arrow {
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+            vertical-align: middle;
+            margin: 0 10px;
+        }
+
+        .summary-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            flex: 1;
+            border: 2px dashed var(--pen-blue);
+            border-radius: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.5);
+            font-size: 17px;
+        }
+        
+        .summary-card h4 {
+            color: var(--pen-red);
+            font-family: 'Caveat', cursive;
+            font-size: 1.4em;
+            text-align: center;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid var(--pen-red);
+        }
+
+        .flex-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media print {
+            body { background: none; padding: 0; margin: 0; }
+            .page { box-shadow: none; margin: 0; border: none; }
+            .spiral-container { display: none; }
+            @page { size: A4; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1 -->
+    <div class="page">
+        <!-- Spiral Binding Generator -->
+        <div class="spiral-container">
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+        </div>
+
+        <h1>📘 Government Schemes – Class 1
+            <span class="title-underline"></span>
+        </h1>
+
+        <h2>1. BIMA SAKHI YOJANA (LIC)</h2>
+        
+        <div class="red-heading">📌 Introduction</div>
+        <p>Bima Sakhi Yojana is a <span class="highlight">women empowerment initiative</span> launched by the Life Insurance Corporation of India (LIC) to:</p>
+        <ul class="standard">
+            <li>Create employment opportunities for women.</li>
+            <li>Increase insurance awareness across society.</li>
+            <li>Improve financial literacy.</li>
+            <li>Promote women's economic independence.</li>
+        </ul>
+
+        <div class="box avoid-break" style="transform: rotate(0.5deg); width: 80%;">
+            <div class="callout-label">Important Dates</div>
+            <div class="red-heading" style="margin-top:0;">🗓 Launch</div>
+            <p><strong>Launched by:</strong> Prime Minister Narendra Modi<br>
+            <strong>Date:</strong> <span class="highlight">9 December 2024</span></p>
+        </div>
+
+        <div class="red-heading">🎯 Objectives</div>
+        <ul class="check">
+            <li>Empower women economically.</li>
+            <li>Increase insurance penetration in rural and semi-urban areas.</li>
+            <li>Promote financial literacy.</li>
+            <li>Increase insurance awareness.</li>
+            <li>Develop a trained women insurance workforce across India.</li>
+        </ul>
+
+        <p><span class="red-heading">🏢 Implementing Agency:</span> Life Insurance Corporation of India (LIC)</p>
+
+        <div class="avoid-break">
+            <div class="red-heading">👩 Eligibility Criteria</div>
+            <table>
+                <tr>
+                    <th>Criteria</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td>Women only</td>
+                </tr>
+                <tr>
+                    <td>Minimum Age</td>
+                    <td><span class="highlight">18 years</span></td>
+                </tr>
+                <tr>
+                    <td>Maximum Age</td>
+                    <td><span class="highlight">70 years</span></td>
+                </tr>
+                <tr>
+                    <td>Educational Qualification</td>
+                    <td>Minimum Class 10 Pass</td>
+                </tr>
+            </table>
+            
+            <div style="display: flex; align-items: center; justify-content: flex-end; margin-right: 20px;">
+                <svg class="doodle-arrow" viewBox="0 0 100 50">
+                    <path d="M10,25 Q50,5 90,25 M80,15 L90,25 L75,35" fill="none" stroke="var(--pen-red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p style="color: var(--pen-red); font-weight: bold; transform: rotate(-2deg);">Remember: Age is calculated on the date of application.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+        <div class="spiral-container">
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+        </div>
+
+        <div class="red-heading" style="font-size: 1.8em;">⭐ Key Features</div>
+        
+        <div class="avoid-break">
+            <h3>1. Three-Year Training Programme</h3>
+            <p>Women are selected as Bima Sakhis (Mahila Career Agents) and receive:</p>
+            <ul class="standard">
+                <li>Professional insurance training</li>
+                <li>Financial literacy training</li>
+                <li>Customer service training</li>
+            </ul>
+        </div>
+
+        <div class="avoid-break">
+            <h3>2. Monthly Stipend</h3>
+            <table>
+                <tr>
+                    <th>Year</th>
+                    <th>Stipend</th>
+                </tr>
+                <tr>
+                    <td>First Year</td>
+                    <td><span class="highlight">₹7,000/month</span></td>
+                </tr>
+                <tr>
+                    <td>Second Year</td>
+                    <td>₹6,000/month*</td>
+                </tr>
+                <tr>
+                    <td>Third Year</td>
+                    <td>₹5,000/month*</td>
+                </tr>
+            </table>
+            <p style="font-size: 0.9em; margin-left: 15px;">*Continuation depends upon fulfilling LIC performance conditions (minimum policy persistency).</p>
+        </div>
+
+        <div class="avoid-break">
+            <h3>3. Commission Income</h3>
+            <p>Apart from the monthly stipend,</p>
+            <ul class="check">
+                <li>Bima Sakhis also earn commission on insurance policies sold.</li>
+            </ul>
+        </div>
+
+        <div class="avoid-break">
+            <h3>4. Career Growth</h3>
+            <p>After training, they can become:</p>
+            <ul class="standard">
+                <li>LIC Agents</li>
+                <li>Graduate Bima Sakhis may be considered for Development Officer posts in LIC.</li>
+            </ul>
+        </div>
+
+        <div class="box red-box avoid-break">
+            <div class="callout-label">Most Important</div>
+            <div class="red-heading" style="margin-top:0;">⚠ Important Conditions</div>
+            <ul class="cross">
+                <li>It is <span class="highlight">NOT</span> a salaried government job.</li>
+                <li>Bima Sakhis are <span class="highlight">NOT</span> regular LIC employees.</li>
+                <li>Existing LIC agents cannot apply.</li>
+                <li>Certain relatives of LIC employees/agents are not eligible.</li>
+            </ul>
+        </div>
+
+        <div class="avoid-break" style="display: flex; align-items: center; gap: 15px; margin-top: 20px;">
+            <div style="flex: 1;">
+                <div class="red-heading">🎯 Target for Commission</div>
+                <p>Each Bima Sakhi must insure:</p>
+                <ul class="standard">
+                    <li><span class="highlight">2 individuals every month</span>, OR</li>
+                    <li><span class="highlight">24 individuals in one year</span></li>
+                </ul>
+                <p>to earn commission.</p>
+            </div>
+            <div style="flex: 0.8; border: 2px solid var(--pen-blue); padding: 10px; border-radius: 10px; transform: rotate(2deg);">
+                <div class="red-heading" style="text-align: center; margin-top:0;">🚫 Ineligibility</div>
+                <p style="font-size: 0.9em; margin-bottom: 5px;">The following cannot apply:</p>
+                <ul class="standard" style="font-size: 0.9em;">
+                    <li>Existing LIC agents</li>
+                    <li>Retired LIC employees</li>
+                    <li>Ex-agents seeking reappointment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page">
+        <div class="spiral-container">
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+        </div>
+
+        <div class="avoid-break" style="margin-bottom: 25px;">
+            <p><strong>Relatives of LIC Employees/Agents who are not eligible:</strong></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-left: 20px;">
+                <span class="highlight">Spouse</span>, <span class="highlight">Children</span> (including adopted & stepchildren), 
+                <span class="highlight">Parents</span>, <span class="highlight">Brothers</span>, <span class="highlight">Sisters</span>, 
+                <span class="highlight">Immediate in-laws</span>
+            </div>
+        </div>
+
+        <div class="box avoid-break" style="background-color: #f0f8ff;">
+            <div class="callout-label">📝 Quick Revision Box</div>
+            <div class="red-heading" style="text-align: center; margin-top:0;">One-Liner Facts</div>
+            <table>
+                <tr><th>Question</th><th>Answer</th></tr>
+                <tr><td>Scheme</td><td>Bima Sakhi Yojana</td></tr>
+                <tr><td>Implemented by</td><td>LIC</td></tr>
+                <tr><td>Launch Date</td><td>9 December 2024</td></tr>
+                <tr><td>Launched by</td><td>PM Narendra Modi</td></tr>
+                <tr><td>Target Group</td><td>Women</td></tr>
+                <tr><td>Age</td><td>18–70 years</td></tr>
+                <tr><td>Qualification</td><td>10th Pass</td></tr>
+                <tr><td>Duration</td><td>3 Years</td></tr>
+                <tr><td>Stipend</td><td>₹7000 → ₹6000 → ₹5000</td></tr>
+                <tr><td>Career Option</td><td>LIC Agent, Development Officer</td></tr>
+                <tr><td>Government Job?</td><td>❌ No</td></tr>
+            </table>
+        </div>
+
+        <br>
+        <h2>2. PM SVANIDHI SCHEME</h2>
+
+        <div class="red-heading">📌 Introduction</div>
+        <p>PM SVANidhi (Prime Minister Street Vendor's AtmaNirbhar Nidhi) is a <span class="highlight">Central Sector Scheme</span> designed to provide financial assistance to street vendors.</p>
+
+        <div class="avoid-break">
+            <div class="red-heading">Objective</div>
+            <ul class="standard">
+                <li>Support street vendors after COVID-19.</li>
+                <li>Provide collateral-free working capital loans.</li>
+                <li>Promote digital payments.</li>
+                <li>Encourage financial inclusion.</li>
+            </ul>
+        </div>
+
+        <p><span class="red-heading">🏢 Implementing Ministry:</span> <span class="highlight">Ministry of Housing and Urban Affairs (MoHUA)</span></p>
+
+        <div class="red-heading">💰 Features</div>
+        
+        <div class="avoid-break">
+            <h3>Collateral-Free Loan</h3>
+            <p>No security is required.</p>
+        </div>
+
+        <div class="avoid-break">
+            <h3>Loan Stages</h3>
+            <table>
+                <tr>
+                    <th>Stage</th>
+                    <th>Loan Amount</th>
+                </tr>
+                <tr>
+                    <td>First Loan</td>
+                    <td><span class="highlight">Up to ₹15,000</span></td>
+                </tr>
+                <tr>
+                    <td>Second Loan</td>
+                    <td>Up to ₹30,000</td>
+                </tr>
+                <tr>
+                    <td>Third Loan</td>
+                    <td>Up to ₹50,000</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page">
+        <div class="spiral-container">
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+        </div>
+
+        <div class="avoid-break">
+            <h3>Interest Subsidy</h3>
+            <p>Eligible vendors receive <span class="highlight">7% annual interest subsidy</span> for timely repayment.</p>
+        </div>
+
+        <div class="avoid-break">
+            <h3>Credit Guarantee</h3>
+            <p>Government provides partial guarantee to banks if borrowers default.<br>
+            This encourages banks to lend to street vendors.</p>
+        </div>
+
+        <div class="avoid-break">
+            <h3>Digital Adoption & Cashback Incentives</h3>
+            <p>Government encourages digital payments through cashback incentives.</p>
+            <div style="border: 1.5px solid var(--pen-blue); padding: 10px; display: inline-block; border-radius: 10px;">
+                <strong>Maximum cashback:</strong> <span class="highlight">₹100 per month</span> for regular digital transactions.
+            </div>
+        </div>
+
+        <div class="avoid-break">
+            <h3>Credit Card Facility</h3>
+            <p>Borrowers who repay loans on time become eligible for a RuPay Credit Card.</p>
+        </div>
+
+        <div class="box red-box avoid-break" style="margin-top: 25px;">
+            <div class="callout-label">Frequently Asked</div>
+            <div class="red-heading" style="margin-top:0;">📚 Key Concepts</div>
+            
+            <p class="red-heading" style="font-size:1.2em; margin-bottom: 2px;">What is Collateral-Free Loan?</p>
+            <p>A loan given without asking for any security or property.</p>
+            
+            <p class="red-heading" style="font-size:1.2em; margin-bottom: 2px; margin-top: 15px;">What is Credit Guarantee?</p>
+            <p>Government shares part of the repayment risk with banks.</p>
+        </div>
+
+        <div class="box avoid-break" style="background-color: #f0f8ff;">
+            <div class="callout-label">📝 Quick Revision Box</div>
+            <table>
+                <tr><th>Question</th><th>Answer</th></tr>
+                <tr><td>Scheme</td><td>PM SVANidhi</td></tr>
+                <tr><td>Type</td><td>Central Sector Scheme</td></tr>
+                <tr><td>Ministry</td><td>MoHUA</td></tr>
+                <tr><td>Beneficiaries</td><td>Street Vendors</td></tr>
+                <tr><td>Loan</td><td>Collateral-Free</td></tr>
+                <tr><td>First Loan</td><td>₹15,000</td></tr>
+                <tr><td>Second Loan</td><td>₹30,000</td></tr>
+                <tr><td>Third Loan</td><td>₹50,000</td></tr>
+                <tr><td>Interest Subsidy</td><td>7%</td></tr>
+                <tr><td>Digital Cashback</td><td>Up to ₹100/month</td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page">
+        <div class="spiral-container">
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+            <div class="hole"><div class="ring"></div></div><div class="hole"><div class="ring"></div></div>
+        </div>
+
+        <h2>3. PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)</h2>
+
+        <div class="red-heading">📌 Introduction</div>
+        <p>PM-KISAN is a <span class="highlight">Central Sector Scheme</span> that provides income support to eligible farmer families.</p>
+
+        <div class="box avoid-break" style="transform: rotate(-1deg); width: 85%;">
+            <div class="red-heading" style="margin-top:0;">Launch</div>
+            <ul class="standard">
+                <li><strong>Launched on:</strong> <span class="highlight">24 February 2019</span></li>
+                <li><strong>Launched by:</strong> Prime Minister Narendra Modi</li>
+                <li><strong>Place:</strong> Gorakhpur, Uttar Pradesh</li>
+            </ul>
+        </div>
+
+        <div class="red-heading">🎯 Objective</div>
+        <ul class="standard">
+            <li>Provide financial support to farmers.</li>
+            <li>Help meet agricultural expenses.</li>
+            <li>Improve farmers' income and welfare.</li>
+        </ul>
+
+        <br>
+        <div class="box red-box avoid-break" style="background-color: #fff9e6;">
+            <div class="callout-label" style="right: auto; left: 50%; transform: translateX(-50%) rotate(-2deg); font-size: 1.5em; top: -20px;">🔥 Final Revision (One-Page Summary)</div>
+            
+            <div class="summary-container" style="margin-top: 30px;">
+                
+                <div class="summary-card">
+                    <h4>Bima Sakhi</h4>
+                    <ul class="standard" style="padding-left: 15px; font-size: 0.9em;">
+                        <li>Women-only LIC scheme</li>
+                        <li>Launched: 9 Dec 2024</li>
+                        <li>Age: 18–70</li>
+                        <li>Qualification: 10th Pass</li>
+                        <li>3-year stipend: ₹7000 → ₹6000 → ₹5000</li>
+                        <li>Commission + LIC career opportunities</li>
+                        <li>Not a government job</li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h4>PM SVANidhi</h4>
+                    <ul class="standard" style="padding-left: 15px; font-size: 0.9em;">
+                        <li>For street vendors</li>
+                        <li>Ministry: MoHUA</li>
+                        <li>Collateral-free loans</li>
+                        <li>Loan sequence: ₹15k → ₹30k → ₹50k</li>
+                        <li>7% interest subsidy</li>
+                        <li>Credit guarantee</li>
+                        <li>Digital cashback up to ₹100/month</li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h4>PM-KISAN</h4>
+                    <ul class="standard" style="padding-left: 15px; font-size: 0.9em;">
+                        <li>Farmer income support scheme</li>
+                        <li>Launched: 24 Feb 2019</li>
+                        <li>PM Narendra Modi</li>
+                        <li>Gorakhpur, Uttar Pradesh</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
